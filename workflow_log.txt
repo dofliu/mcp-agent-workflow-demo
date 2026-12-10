@@ -1,0 +1,8 @@
+initialize -> {'name': 'industrial-ops-demo', 'version': '0.1.0'}
+tools/list -> ['search_manual', 'get_sensor_status', 'draft_work_order']
+get_sensor_status(WTG-07) -> {'power_kw': 1450, 'gearbox_temp_c': 82.4, 'vibration_mm_s': 5.9, 'status': 'derated'}
+search_manual -> [S1] Gearbox oil temperature: reduce load to 50% above 75C for 10 min; shut down above 85C.
+[S2] Vibration limits: shut down above 7.1 mm/s RMS; inspect main bearing and gearbox mounts.
+agent decision -> Gearbox at 82.4C: above 75C derate threshold, below 85C shutdown. Inspect oil cooler and cooling fan.
+draft_work_order (no approval) -> BLOCKED: human approval required. Draft saved, not executed.
+draft_work_order (approved) -> APPROVED: work order created for WTG-07: Inspect oil cooler and cooling fan
